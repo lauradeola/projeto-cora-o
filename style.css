@@ -1,0 +1,54 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0b060a; /* Fundo bem escuro */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+.heart-container {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    transform-style: preserve-3d;
+    transform: rotateX(20deg) rotateY(-10deg);
+}
+
+/* Exatamente a classe '.love_word' que aparece no vídeo */
+.love_word {
+    position: absolute;
+    color: #ea80b0;
+    font-size: 1.4rem;
+    font-family: monospace;
+    text-shadow: 0 0 10px #fff;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    display: inline-block;
+    
+    /* Alinha no ponto exato da fórmula matemática */
+    left: 50%;
+    top: 50%;
+    
+    /* Aplica a animação baseada no delay customizado (--i) de cada linha */
+    animation: horizontal 6000ms infinite ease-in-out;
+    animation-delay: calc(var(--i) * -30ms);
+}
+
+/* Animação que faz o texto pulsar e criar a onda tridimensional */
+@keyframes horizontal {
+    0%, 100% {
+        transform: translate(-50%, -50%) translateZ(0px) scale(0.9);
+    }
+    50% {
+        transform: translate(-50%, -50%) translateZ(80px) scale(1.1);
+        color: #ffb6d9;
+    }
+}
